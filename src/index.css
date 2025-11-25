@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Brand Color Palette */
+    --primary-color-1: 353 51% 71%;
+    --primary: 356 49% 41%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 16 18% 73%;
+    --secondary-foreground: 10 5% 23%;
+    
+    --accent: 10 5% 23%;
+    --accent-foreground: 0 0% 100%;
+    
+    --background: 20 33% 97%;
+    --foreground: 10 5% 23%;
+    
+    --highlight-1: 353 51% 83%;
+    --highlight-2: 352 31% 60%;
+    
+    --link: 352 31% 60%;
+    --link-hover: 343 26% 63%;
+    
+    /* UI Elements */
+    --card: 0 0% 100%;
+    --card-foreground: 10 5% 23%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 10 5% 23%;
+    
+    --muted: 20 20% 95%;
+    --muted-foreground: 10 5% 45%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 20 15% 90%;
+    --input: 20 15% 90%;
+    --ring: 356 49% 41%;
+    
+    --radius: 0.75rem;
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(var(--accent) / 0.08);
+    --shadow-md: 0 4px 16px hsl(var(--accent) / 0.12);
+    --shadow-lg: 0 8px 24px hsl(var(--accent) / 0.16);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+  
+  a {
+    @apply transition-colors duration-300;
+  }
+}
