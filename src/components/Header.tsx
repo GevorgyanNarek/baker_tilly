@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { Menu, X } from 'lucide-react';
 
 import logoImage from '@/assets/logo.png';
@@ -17,7 +18,6 @@ export const Header = () => {
     { key: 'about', path: '/about' },
     { key: 'services', path: '/services' },
     { key: 'team', path: '/team' },
-    { key: 'blog', path: '/blog' },
     { key: 'contact', path: '/contact' },
   ];
 
@@ -27,17 +27,27 @@ export const Header = () => {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="w-15 h-10 flex items-center space-x-2">
-              <img src={logoImage} alt="Baker Tilly Logo" className="h-10" />
+              <img src={logoImage} alt="Baker Tilly Logo" className="h-9" />
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-1">
             {navItems.map((item) => (
-              <Link key={item.key} to={item.path}>
-                <Button variant="ghost" className="text-sm font-medium">
-                  {t(`nav.${item.key}`)}
-                </Button>
-              </Link>
+              <NavLink key={item.key} to={item.path} end={item.path === '/'}>
+                {({ isActive }) => (
+                  <Button
+                    variant="ghost"
+                    className={cn(
+                      'text-sm font-medium relative transition-colors',
+                      isActive
+                        ? 'text-primary font-semibold hover:bg-transparent hover:text-primary after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-primary after:rounded-full'
+                        : 'text-foreground/70 hover:text-foreground hover:bg-transparent'
+                    )}
+                  >
+                    {t(`nav.${item.key}`)}
+                  </Button>
+                )}
+              </NavLink>
             ))}
           </nav>
 
@@ -65,15 +75,24 @@ export const Header = () => {
           <div className="md:hidden py-4 border-t border-border">
             <nav className="flex flex-col space-y-2">
               {navItems.map((item) => (
-                <Link
+                <NavLink
                   key={item.key}
                   to={item.path}
+                  end={item.path === '/'}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <Button variant="ghost" className="w-full justify-start">
-                    {t(`nav.${item.key}`)}
-                  </Button>
-                </Link>
+                  {({ isActive }) => (
+                    <Button
+                      variant="ghost"
+                      className={cn(
+                        'w-full justify-start',
+                        isActive && 'bg-primary/10 text-primary font-semibold'
+                      )}
+                    >
+                      {t(`nav.${item.key}`)}
+                    </Button>
+                  )}
+                </NavLink>
               ))}
               <div className="pt-4 border-t border-border">
                 <LanguageSwitcher />

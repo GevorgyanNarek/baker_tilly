@@ -14,10 +14,10 @@ export const Footer = () => {
           {/* Company Info */}
           <div>
             <Link to="/" className="w-15 h-10 flex items-center space-x-2">
-              <img src={logoImage} alt="Baker Tilly Logo" className="h-10" />
+              <img src={logoImage} alt="Business Consult Logo" className="h-10" />
             </Link>
             <p className="text-sm text-accent-foreground/80 my-4">
-              Expert consulting services to transform your business
+              {t('company.tagline')}
             </p>
             <div className="flex space-x-4">
               <a href="#" className="hover:text-primary transition-colors">
@@ -34,7 +34,7 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-semibold mb-4">Quick Links</h3>
+            <h3 className="font-semibold mb-4">{t('footer.quickLinks')}</h3>
             <ul className="space-y-2">
               {['home', 'about', 'services', 'team'].map((item) => (
                 <li key={item}>
@@ -51,12 +51,13 @@ export const Footer = () => {
 
           {/* Services */}
           <div>
-            <h3 className="font-semibold mb-4">{t('nav.services')}</h3>
+            <h3 className="font-semibold mb-4">{t('footer.servicesTitle')}</h3>
             <ul className="space-y-2">
-              <li className="text-sm text-accent-foreground/80">Strategy Consulting</li>
-              <li className="text-sm text-accent-foreground/80">Digital Transformation</li>
-              <li className="text-sm text-accent-foreground/80">Business Analytics</li>
-              <li className="text-sm text-accent-foreground/80">Operations Management</li>
+              {['service1', 'service2', 'service3', 'service4'].map((service) => (
+                <li key={service} className="text-sm text-accent-foreground/80">
+                  {t(`footer.services.${service}`)}
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -67,19 +68,19 @@ export const Footer = () => {
               <li className="flex items-start space-x-2">
                 <MapPin className="w-4 h-4 mt-1 flex-shrink-0" />
                 <span className="text-sm text-accent-foreground/80">
-                  {t('contact.info.address')}
+                  {t('contact.info.addressFull')}
                 </span>
               </li>
               <li className="flex items-start space-x-2">
                 <Phone className="w-4 h-4 mt-1 flex-shrink-0" />
                 <span className="text-sm text-accent-foreground/80">
-                  {t('contact.info.phone')}
+                  {t('company.phone')}
                 </span>
               </li>
               <li className="flex items-start space-x-2">
                 <Mail className="w-4 h-4 mt-1 flex-shrink-0" />
                 <span className="text-sm text-accent-foreground/80">
-                  {t('contact.info.email')}
+                  {t('company.email')}
                 </span>
               </li>
             </ul>
@@ -88,7 +89,7 @@ export const Footer = () => {
 
         <div className="mt-12 pt-8 border-t border-accent-foreground/10 text-center">
           <p className="text-sm text-accent-foreground/60">
-            © {new Date().getFullYear()} Consulting Group. All rights reserved.
+            © {new Date().getFullYear()} {t('company.copyright')}
           </p>
         </div>
       </div>

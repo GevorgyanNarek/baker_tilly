@@ -18,6 +18,14 @@ export const LanguageSwitcher = () => {
           EN
         </Button>
         <Button
+          variant={language === 'ru' ? 'default' : 'ghost'}
+          size="sm"
+          onClick={() => setLanguage('ru')}
+          className="h-7 px-3 text-xs font-medium"
+        >
+          RU
+        </Button>
+        <Button
           variant={language === 'hy' ? 'default' : 'ghost'}
           size="sm"
           onClick={() => setLanguage('hy')}
