@@ -1,4 +1,5 @@
 import { useLanguage } from '@/contexts/LanguageContext';
+import { translations } from '@/translations';
 import { useScrollReveal } from '@/hooks/use-scroll-reveal';
 import { PageMeta } from '@/components/PageMeta';
 import { Card, CardContent } from '@/components/ui/card';
@@ -18,7 +19,8 @@ import {
 import servicesImage from '@/assets/services.jpg';
 
 export default function Services() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const langServices = translations[language].services as unknown as Record<string, { title: string; description: string; features: string[] }>;
   useScrollReveal();
 
   const services = [
@@ -119,10 +121,10 @@ export default function Services() {
                       {t('services.keyServices')}
                     </p>
                     <ul className="space-y-1">
-                      {[1, 2, 3, 4].map((idx) => (
+                      {langServices[service.key].features.map((feature, idx) => (
                         <li key={idx} className="text-sm text-muted-foreground flex items-center">
                           <span className="w-1.5 h-1.5 bg-primary rounded-full mr-2" />
-                          {t(`services.${service.key}.feature${idx}`)}
+                          {feature}
                         </li>
                       ))}
                     </ul>

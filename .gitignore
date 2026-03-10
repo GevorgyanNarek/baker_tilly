@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Frontend env (may contain secrets in future)
+.env
+.env.production
+
+# Backend secrets
+server/.env
+server/.env.production
+server/node_modules
+server/logs
+
 # Claude Code memory
 .claude/
 

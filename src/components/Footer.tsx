@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { translations } from '@/translations';
 import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from 'lucide-react';
 
 import logoImage from '@/assets/logo.png';
 
 export const Footer = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const footerServices = translations[language].footer.services as string[];
 
   return (
     <footer className="bg-accent text-accent-foreground">
@@ -53,9 +55,9 @@ export const Footer = () => {
           <div>
             <h3 className="font-semibold mb-4">{t('footer.servicesTitle')}</h3>
             <ul className="space-y-2">
-              {['service1', 'service2', 'service3', 'service4'].map((service) => (
-                <li key={service} className="text-sm text-accent-foreground/80">
-                  {t(`footer.services.${service}`)}
+              {footerServices.map((service, index) => (
+                <li key={index} className="text-sm text-accent-foreground/80">
+                  {service}
                 </li>
               ))}
             </ul>

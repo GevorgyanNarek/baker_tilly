@@ -11,6 +11,8 @@ import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import contactImage from '@/assets/contact.jpg';
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001';
+
 export default function Contact() {
   const { t } = useLanguage();
   const { toast } = useToast();
@@ -21,14 +23,37 @@ export default function Contact() {
     phone: '',
     message: '',
   });
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: t('contact.form.success.title'),
-      description: t('contact.form.success.description'),
-    });
-    setFormData({ name: '', email: '', phone: '', message: '' });
+    setSubmitting(true);
+    try {
+      const res = await fetch(`${API_URL}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      if (res.status === 429) {
+        toast({ title: t('contact.form.error.title'), description: t('contact.form.error.rateLimit'), variant: 'destructive' });
+        return;
+      }
+      if (res.status === 422) {
+        toast({ title: t('contact.form.error.title'), description: t('contact.form.error.validation'), variant: 'destructive' });
+        return;
+      }
+      if (!res.ok) {
+        toast({ title: t('contact.form.error.title'), description: t('contact.form.error.generic'), variant: 'destructive' });
+        return;
+      }
+
+      toast({ title: t('contact.form.success.title'), description: t('contact.form.success.description') });
+      setFormData({ name: '', email: '', phone: '', message: '' });
+    } catch {
+      toast({ title: t('contact.form.error.title'), description: t('contact.form.error.network'), variant: 'destructive' });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -153,8 +178,8 @@ export default function Contact() {
                     />
                   </div>
 
-                  <Button type="submit" className="w-full">
-                    {t('contact.form.submit')}
+                  <Button type="submit" className="w-full" disabled={submitting}>
+                    {submitting ? t('contact.form.sending') : t('contact.form.submit')}
                   </Button>
                 </form>
               </CardContent>

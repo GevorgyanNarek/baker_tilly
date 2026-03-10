@@ -1,4 +1,5 @@
 import { useLanguage } from '@/contexts/LanguageContext';
+import { translations } from '@/translations';
 import { useScrollReveal } from '@/hooks/use-scroll-reveal';
 import { PageMeta } from '@/components/PageMeta';
 import { Card, CardContent } from '@/components/ui/card';
@@ -6,7 +7,7 @@ import { Target, Eye, Heart, Award, Users, TrendingUp } from 'lucide-react';
 import aboutImage from '@/assets/about.jpg';
 
 export default function About() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   useScrollReveal();
 
   const values = [
@@ -16,25 +17,10 @@ export default function About() {
     { icon: TrendingUp, key: 'value4' },
   ];
 
-  const timeline = [
-    { key: 'timeline1' },
-    { key: 'timeline2' },
-    { key: 'timeline3' },
-    { key: 'timeline4' },
-    { key: 'timeline5' },
-  ];
-
-  const stats = [
-    { key: 'stat1' },
-    { key: 'stat2' },
-    { key: 'stat3' },
-    { key: 'stat4' },
-  ];
-
-  const partners = [
-    'partner1', 'partner2', 'partner3', 'partner4',
-    'partner5', 'partner6', 'partner7', 'partner8'
-  ];
+  const lang = translations[language];
+  const timeline = lang.about.story.items;
+  const stats = lang.about.stats.items;
+  const partners = lang.about.partners.list;
 
   return (
     <div className="min-h-screen">
@@ -136,7 +122,7 @@ export default function About() {
                 <div key={index} data-animate="fade-left" data-delay={String(index * 100)} className="flex gap-6 group">
                   <div className="flex-shrink-0 w-24 text-right">
                     <span className="text-2xl font-bold text-primary">
-                      {t(`about.story.${item.key}.year`)}
+                      {item.year}
                     </span>
                   </div>
                   <div className="flex-shrink-0 flex flex-col items-center">
@@ -146,7 +132,7 @@ export default function About() {
                     )}
                   </div>
                   <div className="flex-1 pb-8">
-                    <p className="text-lg text-foreground">{t(`about.story.${item.key}.event`)}</p>
+                    <p className="text-lg text-foreground">{item.event}</p>
                   </div>
                 </div>
               ))}
@@ -162,9 +148,9 @@ export default function About() {
             {stats.map((stat, index) => (
               <div key={index} data-animate="zoom" data-delay={String(index * 150)} className="text-center">
                 <div className="text-4xl lg:text-5xl font-bold text-primary-foreground mb-2">
-                  {t(`about.stats.${stat.key}.number`)}
+                  {stat.number}
                 </div>
-                <div className="text-primary-foreground/80">{t(`about.stats.${stat.key}.label`)}</div>
+                <div className="text-primary-foreground/80">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -187,7 +173,7 @@ export default function About() {
               <Card key={index} data-animate="zoom" data-delay={String((index % 4) * 100)} className="hover:shadow-md transition-shadow">
                 <CardContent className="p-6 text-center">
                   <p className="text-sm font-medium text-foreground">
-                    {t(`about.partners.${partner}`)}
+                    {partner}
                   </p>
                 </CardContent>
               </Card>

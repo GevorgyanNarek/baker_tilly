@@ -110,44 +110,35 @@ export const en = {
     },
     story: {
       title: 'Our Story',
-      timeline1: {
-        year: '2001',
-        event: 'Business Consult CJSC founded with a vision to transform Armenian businesses',
-      },
-      timeline2: {
-        year: '2005',
-        event: 'Established Training Center for professional development courses',
-      },
-      timeline3: {
-        year: '2010',
-        event: 'Expanded partnerships with international organizations including World Bank and USAID',
-      },
-      timeline4: {
-        year: '2015',
-        event: 'Partnership with Ernst & Young for professional consulting services',
-      },
-      timeline5: {
-        year: '2023',
-        event: 'Recognized as leading consulting firm serving clients across Armenia',
-      },
+      items: [
+        { year: '2001', event: 'Business Consult CJSC founded with a vision to transform Armenian businesses' },
+        { year: '2005', event: 'Established Training Center for professional development courses' },
+        { year: '2010', event: 'Expanded partnerships with international organizations including World Bank and USAID' },
+        { year: '2015', event: 'Partnership with Ernst & Young for professional consulting services' },
+        { year: '2023', event: 'Recognized as leading consulting firm serving clients across Armenia' },
+      ],
     },
     stats: {
-      stat1: { number: '200+', label: 'Clients Served' },
-      stat2: { number: '12', label: 'Expert Consultants' },
-      stat3: { number: '95%', label: 'Client Satisfaction' },
-      stat4: { number: '23+', label: 'Years Experience' },
+      items: [
+        { number: '200+', label: 'Clients Served' },
+        { number: '12', label: 'Expert Consultants' },
+        { number: '95%', label: 'Client Satisfaction' },
+        { number: '23+', label: 'Years Experience' },
+      ],
     },
     partners: {
       title: 'International Partnerships',
       subtitle: 'We have successfully cooperated with leading international organizations',
-      partner1: 'World Bank (WB)',
-      partner2: 'European Commission (EC)',
-      partner3: 'USAID',
-      partner4: 'Eurasia Foundation',
-      partner5: 'European Bank for Reconstruction and Development (EBRD)',
-      partner6: 'Eurasian Development Bank (EDB)',
-      partner7: 'United Nations Development Programme (UNDP)',
-      partner8: 'Ernst & Young',
+      list: [
+        'World Bank (WB)',
+        'European Commission (EC)',
+        'USAID',
+        'Eurasia Foundation',
+        'European Bank for Reconstruction and Development (EBRD)',
+        'Eurasian Development Bank (EDB)',
+        'United Nations Development Programme (UNDP)',
+        'Ernst & Young',
+      ],
     },
   },
 
@@ -167,82 +158,55 @@ export const en = {
     accounting: {
       title: 'Accounting Services',
       description: 'Comprehensive accounting services including IFRS, US GAAP, UK GAAP compliance, financial statements preparation, and financial analysis.',
-      feature1: 'Full accounting services',
-      feature2: 'IFRS, US GAAP, UK GAAP compliance',
-      feature3: 'Financial statements preparation',
-      feature4: 'Financial analysis and forecasting',
+      features: ['Full accounting services', 'IFRS, US GAAP, UK GAAP compliance', 'Financial statements preparation', 'Financial analysis and forecasting'],
     },
     // Service 2 - Tax Consulting
     taxConsulting: {
       title: 'Tax & Legal Consulting',
       description: 'Professional tax and legal advisory services including VAT and customs consulting, helping you navigate complex regulations and optimize your position.',
-      feature1: 'Tax planning and optimization',
-      feature2: 'Legal entity registration',
-      feature3: 'Contract preparation and review',
-      feature4: 'Compliance verification',
+      features: ['Tax planning and optimization', 'Legal entity registration', 'Contract preparation and review', 'Compliance verification'],
     },
     // Service 3 - Audit Preparation
     taxAudit: {
       title: 'Audit Preparation',
       description: 'We offer a model under which the Client does not incur additional financial costs when preparing for tax audits.',
-      feature1: 'Review of tax calculations',
-      feature2: 'Tax risk identification',
-      feature3: 'Risk mitigation proposals',
-      feature4: 'Participation in audits',
+      features: ['Review of tax calculations', 'Tax risk identification', 'Risk mitigation proposals', 'Participation in audits'],
     },
     // Service 4 - Business Consulting
     business: {
       title: 'Business Consulting',
       description: 'Comprehensive business consulting services including strategic planning, market research, business valuation, and performance improvement.',
-      feature1: 'Business planning and strategy',
-      feature2: 'Market research and analysis',
-      feature3: 'Business valuation',
-      feature4: 'Performance improvement',
+      features: ['Business planning and strategy', 'Market research and analysis', 'Business valuation', 'Performance improvement'],
     },
     // Service 5 - Financial Management
     financial: {
       title: 'Financial Management',
       description: 'Comprehensive financial management solutions including planning, analysis, cost calculation, and business process automation.',
-      feature1: 'Financial management systems',
-      feature2: 'Cash flow planning',
-      feature3: 'Cost calculation',
-      feature4: 'Risk assessment and management',
+      features: ['Financial management systems', 'Cash flow planning', 'Cost calculation', 'Risk assessment and management'],
     },
     // Service 6 - HR Services
     hr: {
       title: 'HR & Recruitment',
       description: 'Human resources management including recruitment, performance evaluation systems, compensation design, and staff development.',
-      feature1: 'Recruitment and staffing',
-      feature2: 'Job grading systems',
-      feature3: 'Compensation design',
-      feature4: 'Performance evaluation',
+      features: ['Recruitment and staffing', 'Job grading systems', 'Compensation design', 'Performance evaluation'],
     },
     // Service 7 - Market Research
     research: {
       title: 'Market Research',
       description: 'Comprehensive market research including surveys, brand awareness studies, mystery shopping, and competitor analysis.',
-      feature1: 'Market analysis',
-      feature2: 'Customer satisfaction studies',
-      feature3: 'Brand awareness research',
-      feature4: 'Competitor analysis',
+      features: ['Market analysis', 'Customer satisfaction studies', 'Brand awareness research', 'Competitor analysis'],
     },
     // Service 8 - IT Services
     it: {
       title: 'IT Systems',
       description: 'Development and improvement of information systems, network administration, and implementation of monitoring technologies.',
-      feature1: 'System development',
-      feature2: 'Network administration',
-      feature3: 'GPS/GPRS monitoring',
-      feature4: 'Database creation',
+      features: ['System development', 'Network administration', 'GPS/GPRS monitoring', 'Database creation'],
     },
     // Service 9 - Training Center
     training: {
       title: 'Training Center',
       description: 'Professional training courses in accounting, tax legislation, IFRS, audit standards, and various business topics.',
-      feature1: 'Accounting and IFRS',
-      feature2: 'Tax legislation',
-      feature3: 'Audit standards',
-      feature4: 'Custom training programs',
+      features: ['Accounting and IFRS', 'Tax legislation', 'Audit standards', 'Custom training programs'],
     },
   },
 
@@ -257,7 +221,7 @@ export const en = {
       title: 'Professional Qualifications',
       text: 'Our staff includes professionals with PhDs, MBAs, and other academic qualifications from leading Armenian and international universities.',
     },
-    accountantsTitle: 'Our Team',
+    membersTitle: 'Our Team',
     members: [
       {
         name: 'Sanasar Gevorgyan',
@@ -323,9 +287,17 @@ export const en = {
       phone: 'Phone Number',
       message: 'Message',
       submit: 'Send Message',
+      sending: 'Sending...',
       success: {
         title: 'Message sent!',
         description: 'We will get back to you as soon as possible.',
+      },
+      error: {
+        title: 'Failed to send',
+        generic: 'Something went wrong. Please try again.',
+        rateLimit: 'Too many requests. Please wait 15 minutes and try again.',
+        validation: 'Please fill in all required fields correctly.',
+        network: 'Network error. Please check your connection and try again.',
       },
     },
     info: {
@@ -346,11 +318,6 @@ export const en = {
   footer: {
     quickLinks: 'Quick Links',
     servicesTitle: 'Services',
-    services: {
-      service1: 'Accounting Services',
-      service2: 'Tax & Legal Consulting',
-      service3: 'Business Consulting',
-      service4: 'Training Center',
-    },
+    services: ['Accounting Services', 'Tax & Legal Consulting', 'Business Consulting', 'Training Center'],
   },
 };
